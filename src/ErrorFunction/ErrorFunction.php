@@ -3,5 +3,8 @@
 namespace App\ErrorFunction;
 
 class ErrorFunction{
-    // TODO: ...
+    // TODO: BinaryCrossEntropy (Cost and Loss)
+    public function BinaryCrossEntropy(){}
+
+    public function Cost(){}
 }
