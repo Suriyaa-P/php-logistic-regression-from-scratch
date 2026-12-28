@@ -50,6 +50,38 @@ readonly class Matrix{
     public function Shape(): String{
         return  ("(" . $this->rows . "," . $this->cols . ")" );
     }
+
+    // Add is used to perform matrix Addition
+    public function Add(Matrix $other): self{
+        // check if the both matrix has in same shape or dimension
+        if($this->rows !== $other->rows || $this->cols !== $other->cols){
+            throw new InvalidArgumentException("Expected: Both matrix has the exact same dimenesion or shape");
+        }        
+
+        $result = [];
+
+        // loop through an matrix
+        for($i = 0; $i < $this->rows; $i++){
+            for($j = 0; $j < $other->cols; $j++){
+                $result[$i][$j] = $this->matrix[$i][$j] + $other->matrix[$i][$j]; 
+            }
+        }
+        return new self($result);
+    }
 }
 ?>
 
+<!-- 
+Example: 
+$a = new Matrix(
+[
+    [1,2],
+    [3,4]
+]);
+$b = new Matrix(
+[
+    [5,6],
+    [7,8]
+]);
+$res = $a->multiplication($b);
+ -->
