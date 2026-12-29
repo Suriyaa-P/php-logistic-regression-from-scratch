@@ -68,6 +68,29 @@ readonly class Matrix{
         }
         return new self($result);
     }
+
+    // Matrix Subtraction (3,3)(2,3)
+    public function Sub(Matrix $other): self{
+        if($this->rows !== $other->rows || $this->cols !== $other->cols){
+            throw new InvalidArgumentException("Matrix should be in same Dimenesions.");
+        }
+
+        $result = [];
+
+        for($i = 0; $i < $this->rows; $i++){
+            for($j = 0; $j < $other->cols; $j++){
+                $result[$i][$j] = $this->matrix[$i][$j] + $other->matrix[$i][$j];
+            }
+        }
+
+        return new self($result);
+    }
+
+    // Matrix Transpose
+    public function Transpose(array $x,array $y){}
+
+    // Broadcasting
+    public function Broadcast(){}
 }
 ?>
 
